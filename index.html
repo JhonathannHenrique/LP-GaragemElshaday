@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garagem Elshaday — Estética Automotiva</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@300;400;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/Logo-GE.png">
+  <style>
+    :root {
+      --crimson: #c0192c;
+      --crimson-dark: #8b0f1e;
+      --crimson-glow: #ff2040;
+      --silver: #c8c8c8;
+      --silver-light: #e8e8e8;
+      --gold: #d4a017;
+      --black: #080808;
+      --black-mid: #111111;
+      --black-card: #141414;
+      --black-border: #222222;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--silver-light);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: var(--crimson);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(192, 25, 44, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.2s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(8, 8, 8, 0.95), transparent);
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-logo img {
+      height: 52px;
+      filter: drop-shadow(0 0 12px rgba(192, 25, 44, 0.5));
+      transition: filter 0.3s;
+    }
+
+    .nav-logo img:hover {
+      filter: drop-shadow(0 0 20px rgba(192, 25, 44, 0.9));
+    }
+
+    .nav-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+      color: var(--silver-light);
+      line-height: 1;
+    }
+
+    .nav-brand span {
+      color: var(--crimson);
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--silver);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--crimson);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: white !important;
+      background: var(--crimson);
+      padding: 10px 24px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.3s, box-shadow 0.3s !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--crimson-dark) !important;
+      box-shadow: 0 0 24px rgba(192, 25, 44, 0.5) !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 60px 60px;
+    }
+
+    /* BG animated lines */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(192, 25, 44, 0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(192, 25, 44, 0.04) 0%, transparent 50%);
+    }
+
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(200, 200, 200, 0.03) 1px, transparent 1px),
+        linear-gradient(rgba(200, 200, 200, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 20s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from {
+        background-position: 0 0;
+      }
+
+      to {
+        background-position: 60px 60px;
+      }
+    }
+
+    /* diagonal accent */
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(135deg, transparent 40%, rgba(192, 25, 44, 0.04) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--crimson);
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 7vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--silver-light);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+
+    .hero-title .accent {
+      color: var(--crimson);
+      display: block;
+    }
+
+    .hero-title .outline {
+      -webkit-text-stroke: 1px rgba(200, 200, 200, 0.3);
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(200, 200, 200, 0.7);
+      max-width: 440px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: white;
+      background: var(--crimson);
+      padding: 16px 36px;
+      border-radius: 2px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.4s, transform 0.2s;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 40px rgba(192, 25, 44, 0.6), 0 8px 32px rgba(0, 0, 0, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:hover::before {
+      opacity: 1;
+    }
+
+    .btn-primary .arrow {
+      font-size: 1.1rem;
+      transition: transform 0.3s;
+    }
+
+    .btn-primary:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .btn-ghost {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver);
+      text-decoration: none;
+      padding: 16px 24px;
+      border: 1px solid rgba(200, 200, 200, 0.15);
+      border-radius: 2px;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--crimson);
+      color: white;
+    }
+
+    /* HERO VISUAL — 3D card */
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scene-3d {
+      perspective: 1000px;
+      width: 480px;
+      height: 480px;
+      opacity: 0;
+      animation: fadeIn 1.2s 0.5s forwards;
+    }
+
+    .card-3d {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: float3d 6s ease-in-out infinite;
+      position: relative;
+    }
+
+    @keyframes float3d {
+
+      0%,
+      100% {
+        transform: rotateY(-8deg) rotateX(4deg);
+      }
+
+      50% {
+        transform: rotateY(8deg) rotateX(-4deg);
+      }
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+      border-radius: 20px;
+      border: 1px solid rgba(200, 200, 200, 0.08);
+      box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(200, 200, 200, 0.05),
+        inset 0 1px 0 rgba(200, 200, 200, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-face::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(192, 25, 44, 0.06), transparent 30%);
+      animation: rotateBg 8s linear infinite;
+    }
+
+    @keyframes rotateBg {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .card-logo-wrap {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .card-logo-wrap img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      filter: drop-shadow(0 0 30px rgba(192, 25, 44, 0.4)) drop-shadow(0 0 60px rgba(192, 25, 44, 0.2));
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes logoPulse {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 30px rgba(192, 25, 44, 0.4)) drop-shadow(0 0 60px rgba(192, 25, 44, 0.2));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 50px rgba(192, 25, 44, 0.7)) drop-shadow(0 0 80px rgba(192, 25, 44, 0.35));
+      }
+    }
+
+    .card-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 50%, rgba(255, 255, 255, 0.02) 100%);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    /* floating stats */
+    .stat-badge {
+      position: absolute;
+      background: var(--black-card);
+      border: 1px solid rgba(192, 25, 44, 0.3);
+      border-radius: 10px;
+      padding: 14px 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(192, 25, 44, 0.1);
+    }
+
+    .stat-badge .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--crimson);
+      line-height: 1;
+    }
+
+    .stat-badge .label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(200, 200, 200, 0.5);
+      margin-top: 2px;
+    }
+
+    .stat-1 {
+      bottom: 60px;
+      left: -30px;
+      animation: floatStat 4s ease-in-out infinite;
+    }
+
+    .stat-2 {
+      top: 60px;
+      right: -30px;
+      animation: floatStat 4s ease-in-out infinite 2s;
+    }
+
+    @keyframes floatStat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* SCROLL INDICATOR */
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+      cursor: pointer;
+    }
+
+    .scroll-hint span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(200, 200, 200, 0.3);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(192, 25, 44, 0.6), transparent);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollDown {
+      0% {
+        transform: scaleY(0);
+        transform-origin: top;
+        opacity: 1;
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: top;
+        opacity: 1;
+      }
+
+      100% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+        opacity: 0;
+      }
+    }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--crimson);
+      padding: 16px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .strip-inner {
+      display: flex;
+      gap: 60px;
+      white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+
+    .strip-item {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .strip-item::after {
+      content: '★';
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ── SERVICES ── */
+    .section {
+      padding: 120px 60px;
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 70px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--crimson);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+    }
+
+    .section-title .dim {
+      color: rgba(200, 200, 200, 0.2);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--black-card);
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.4s;
+      border: 1px solid var(--black-border);
+    }
+
+    .service-card:hover {
+      background: #1a1a1a;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--crimson);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(192, 25, 44, 0.08) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .service-card:hover::after {
+      opacity: 1;
+    }
+
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: rgba(192, 25, 44, 0.08);
+      line-height: 1;
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      transition: color 0.4s;
+    }
+
+    .service-card:hover .service-num {
+      color: rgba(192, 25, 44, 0.15);
+    }
+
+    .service-icon {
+      font-size: 2.4rem;
+      margin-bottom: 24px;
+      display: block;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.4s;
+      filter: grayscale(0.3);
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.1) rotate(-5deg);
+      filter: grayscale(0);
+    }
+
+    .service-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--silver-light);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: rgba(200, 200, 200, 0.5);
+      position: relative;
+      z-index: 1;
+      transition: color 0.4s;
+    }
+
+    .service-card:hover .service-desc {
+      color: rgba(200, 200, 200, 0.75);
+    }
+
+    .service-arrow {
+      margin-top: 28px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.3s, transform 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card:hover .service-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── WHY (DIFERENCIAIS) ── */
+    .why-section {
+      padding: 120px 60px 120px 0;
+      /* Tiramos o padding esquerdo (0) para colar a imagem na tela */
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      background: linear-gradient(135deg, #0c0c0c 0%, var(--black) 100%);
+      border-top: 1px solid var(--black-border);
+      border-bottom: 1px solid var(--black-border);
+    }
+
+    .why-visual {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 700px;
+      /* Garante que a foto fique grande */
+      display: flex;
+    }
+
+    /* CONTAINER E DEGRADÊ DE MÁSCARA */
+    .why-image-container {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      /* Essa máscara apaga a direita da foto suavemente */
+      -webkit-mask-image: linear-gradient(to right, black 60%, transparent 100%);
+      mask-image: linear-gradient(to right, black 60%, transparent 100%);
+    }
+
+    .why-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Preenche tudo sem distorcer */
+      object-position: center;
+      display: block;
+      transition: transform 1.2s ease, filter 1.2s ease;
+      filter: brightness(0.8) contrast(1.1);
+    }
+
+    .why-visual:hover .why-image {
+      transform: scale(1.04);
+      filter: brightness(0.95) contrast(1.15);
+    }
+
+    .why-points {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .why-point {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 28px;
+      border: 1px solid var(--black-border);
+      border-radius: 4px;
+      background: var(--black-card);
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+
+    .why-point:hover {
+      border-color: rgba(192, 25, 44, 0.3);
+      transform: translateX(8px);
+    }
+
+    .why-point-icon {
+      font-size: 1.8rem;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(192, 25, 44, 0.08);
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .why-point-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--silver-light);
+      margin-bottom: 6px;
+    }
+
+    .why-point-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: rgba(200, 200, 200, 0.5);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 100px 60px;
+      overflow: hidden;
+    }
+
+    .testimonial-track {
+      display: flex;
+      gap: 24px;
+      animation: slideLeft 30s linear infinite;
+      width: max-content;
+    }
+
+    @keyframes slideLeft {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .testimonial-card {
+      width: 340px;
+      background: var(--black-card);
+      border: 1px solid var(--black-border);
+      border-radius: 8px;
+      padding: 32px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      color: rgba(192, 25, 44, 0.1);
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      line-height: 1;
+    }
+
+    .stars {
+      color: var(--crimson);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .test-text {
+      font-size: 0.92rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(200, 200, 200, 0.65);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .test-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson-dark), var(--black-mid));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: white;
+      border: 1px solid rgba(192, 25, 44, 0.3);
+    }
+
+    .test-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--silver-light);
+    }
+
+    .test-car {
+      font-size: 0.75rem;
+      color: rgba(200, 200, 200, 0.4);
+      font-weight: 300;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 120px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(192, 25, 44, 0.08) 0%, transparent 70%);
+    }
+
+    .cta-section::after {
+      content: 'AGENDE';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22vw;
+      color: rgba(192, 25, 44, 0.03);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.1em;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 20px;
+    }
+
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      line-height: 0.95;
+      margin-bottom: 24px;
+    }
+
+    .cta-title .line2 {
+      color: rgba(200, 200, 200, 0.2);
+    }
+
+    .cta-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(200, 200, 200, 0.5);
+      max-width: 500px;
+      margin: 0 auto 48px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-xl {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: white;
+      background: var(--crimson);
+      padding: 20px 48px;
+      border-radius: 2px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.4s, transform 0.2s;
+    }
+
+    .btn-xl::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-xl:hover {
+      box-shadow: 0 0 60px #c0192cb3, 0 12px 40px rgba(0, 0, 0, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .btn-xl:hover::before {
+      left: 100%;
+    }
+
+    .btn-insta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--silver);
+      text-decoration: none;
+      padding: 20px 36px;
+      border: 1px solid rgba(200, 200, 200, 0.12);
+      border-radius: 2px;
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+
+    .btn-insta:hover {
+      border-color: rgba(200, 200, 200, 0.3);
+      color: white;
+      background: rgba(200, 200, 200, 0.04);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 60px;
+      border-top: 1px solid var(--black-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      color: rgba(200, 200, 200, 0.3);
+    }
+
+    .footer-brand span {
+      color: var(--crimson);
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: rgba(200, 200, 200, 0.2);
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .footer-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(200, 200, 200, 0.3);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--crimson);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(200, 200, 200, 0.2);
+      font-weight: 300;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    .reveal-delay-5 {
+      transition-delay: 0.5s;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 100px 24px 60px;
+        text-align: center;
+        gap: 48px;
+      }
+
+      .hero-eyebrow {
+        justify-content: center;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-desc {
+        margin: 0 auto 48px;
+      }
+
+      .scene-3d {
+        width: 320px;
+        height: 320px;
+      }
+
+      .stat-1,
+      .stat-2 {
+        display: none;
+      }
+
+      .section {
+        padding: 80px 24px;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Mobile Why Section adjustments */
+      .why-section {
+        grid-template-columns: 1fr;
+        padding: 0 0 80px 0;
+        gap: 40px;
+      }
+
+      .why-visual {
+        min-height: 400px;
+      }
+
+      .why-content {
+        padding: 0 24px;
+      }
+
+      .why-image-container {
+        /* No celular, muda o degradê para sumir embaixo (no texto) em vez de na direita */
+        -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+      }
+
+      .testimonials {
+        padding: 80px 0;
+      }
+
+      .cta-section {
+        padding: 80px 24px;
+      }
+
+      footer {
+        padding: 40px 24px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <img src="/Logo-GE.png" alt="Garagem Elshaday">
+      <div>
+        <div class="nav-brand">Garagem <span>Elshaday</span></div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="https://agendamento.garagemelshaday.com.br/" target="_blank" class="nav-cta">Agendar ↗</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Estética Automotiva Premium</div>
+      <h1 class="hero-title">
+        Seu carro<br>
+        <span class="accent">merece</span><br>
+        <span class="outline">o melhor.</span>
+      </h1>
+      <p class="hero-desc">
+        Transformamos veículos com técnicas de alto padrão, produtos premium e paixão pelo que fazemos. Cada detalhe
+        importa.
+      </p>
+      <div class="hero-actions">
+        <a href="https://agendamento.garagemelshaday.com.br/"" target=" _blank" class="btn-primary">
+          Reservar meu horário <span class="arrow">→</span>
+        </a>
+        <a href="#servicos" class="btn-ghost">Ver serviços</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="scene-3d">
+        <div class="card-3d">
+          <div class="card-face">
+            <div class="card-logo-wrap">
+              <img src="/equinox.jpeg">
+            </div>
+            <div class="card-shine"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-badge stat-1">
+        <div class="num">5★</div>
+        <div class="label">Avaliação média</div>
+      </div>
+      <div class="stat-badge stat-2">
+        <div class="num">500+</div>
+        <div class="label">Clientes satisfeitos</div>
+      </div>
+    </div>
+
+    <div class="scroll-hint" onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'})">
+      <span>Descubra</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="strip-inner">
+      <div class="strip-item">Polimento Técnico</div>
+      <div class="strip-item">Polimento Comercial</div>
+      <div class="strip-item">Vitrificação 3 Anos</div>
+      <div class="strip-item">Higienização Interna</div>
+      <div class="strip-item">Limpeza Detalhada</div>
+      <div class="strip-item">Limpeza de Motor</div>
+      <div class="strip-item">Cristalização de Vidros</div>
+      <div class="strip-item">Descontaminação de Pintura</div>
+      <div class="strip-item">Enceramento Técnico</div>
+      <div class="strip-item">Pacote Diamante</div>
+      <div class="strip-item">Pacote Master</div>
+      <div class="strip-item">Lavagem Convencional</div>
+      <!-- Repetição para o efeito infinito -->
+      <div class="strip-item">Polimento Técnico</div>
+      <div class="strip-item">Polimento Comercial</div>
+      <div class="strip-item">Vitrificação 3 Anos</div>
+      <div class="strip-item">Higienização Interna</div>
+      <div class="strip-item">Limpeza Detalhada</div>
+      <div class="strip-item">Limpeza de Motor</div>
+      <div class="strip-item">Cristalização de Vidros</div>
+      <div class="strip-item">Descontaminação de Pintura</div>
+      <div class="strip-item">Enceramento Técnico</div>
+      <div class="strip-item">Pacote Diamante</div>
+      <div class="strip-item">Pacote Master</div>
+      <div class="strip-item">Lavagem Convencional</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="servicos">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow reveal">O que oferecemos</div>
+        <h2 class="section-title reveal reveal-delay-1">Nossos<br><span class="dim">serviços</span></h2>
+      </div>
+      <a href="https://www.instagram.com/garagem_elshaday/" target="_blank" class="btn-ghost reveal">Ver todos →</a>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+        </span>
+        <div class="service-name">Polimento Profissional</div>
+        <p class="service-desc">Do polimento comercial ao técnico avançado. Remoção de riscos, marcas de chuva ácida e restauração total do brilho espelhado.</p>
+        <div class="service-arrow">Saiba mais →</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <div class="service-name">Vitrificação Pro</div>
+        <p class="service-desc">Proteção cerâmica de alta performance para pintura e plásticos. Camada hidrofóbica com durabilidade de até 3 anos contra agentes externos.</p>
+        <div class="service-arrow">Saiba mais →</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-armchair"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 11v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>
+        </span>
+        <div class="service-name">Higienização Interna</div>
+        <p class="service-desc">Limpeza profunda e detalhada de todo o interior, eliminando bactérias, manchas e odores de bancos, carpetes e teto.</p>
+        <div class="service-arrow">Saiba mais →</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">04</div>
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cog"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M22 12h-2"/><path d="M4 12H2"/><path d="m19.07 4.93-1.41 1.41"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 19.07-1.41-1.41"/><path d="m6.34 6.34-1.41-1.41"/></svg>
+        </span>
+        <div class="service-name">Estética de Detalhes</div>
+        <p class="service-desc">Cuidado minucioso com o cofre do motor e cristalização de vidros. Proteção técnica e visibilidade total para sua segurança.</p>
+        <div class="service-arrow">Saiba mais →</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">05</div>
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet"><path d="M7 16.3c2.2 0 4-1.8 4-4 0-3.3-4-6-4-6s-4 2.7-4 6c0 2.2 1.8 4 4 4Z"/><path d="M17 16.3c2.2 0 4-1.8 4-4 0-3.3-4-6-4-6s-4 2.7-4 6c0 2.2 1.8 4 4 4Z"/></svg>
+        </span>
+        <div class="service-name">Detalhamento de Pintura</div>
+        <p class="service-desc">Descontaminação ferrosa e de seiva, seguida de enceramento técnico de alto brilho e proteção hidrofóbica para o verniz.</p>
+        <div class="service-arrow">Saiba mais →</div>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num">06</div>
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-grid"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        </span>
+        <div class="service-name">Pacotes Exclusivos</div>
+        <p class="service-desc">A melhor relação custo-benefício. Combinações completas como o Pacote Diamante e Master para uma transformação total do seu veículo.</p>
+        <div class="service-arrow">Saiba mais →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why-section" id="diferenciais">
+    <div class="why-visual reveal">
+      <div class="why-image-container">
+        <img src="/FotoMoto.jpeg" alt="Detalhe Motocicleta" class="why-image">
+      </div>
+    </div>
+
+    <div class="why-content">
+      <div class="section-eyebrow reveal">Por que escolher a gente</div>
+      <h2 class="section-title reveal reveal-delay-1" style="margin-bottom:48px">O diferencial<br><span class="dim">que
+          você merece</span></h2>
+
+      <div class="why-points">
+        <div class="why-point reveal reveal-delay-1">
+          <div class="why-point-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-trophy">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="why-point-title">Produtos Premium</div>
+            <p class="why-point-desc">Utilizamos apenas produtos de alta performance, reconhecidos no mercado de
+              estética automotiva profissional.</p>
+          </div>
+        </div>
+        <div class="why-point reveal reveal-delay-2">
+          <div class="why-point-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-zap">
+              <path d="M4 14.71 13 3l-1.12 7.89H20l-9 11.71 1.12-7.89H4Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="why-point-title">Equipe Especializada</div>
+            <p class="why-point-desc">Nossa equipe é treinada e apaixonada por automóveis. Seu veículo está em mãos que
+              entendem do assunto.</p>
+          </div>
+        </div>
+        <div class="why-point reveal reveal-delay-3">
+          <div class="why-point-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-calendar-days">
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M3 10h18" />
+              <path d="M8 14h.01" />
+              <path d="M12 14h.01" />
+              <path d="M16 14h.01" />
+              <path d="M8 18h.01" />
+              <path d="M12 18h.01" />
+              <path d="M16 18h.01" />
+            </svg>
+          </div>
+          <div>
+            <div class="why-point-title">Agendamento Fácil</div>
+            <p class="why-point-desc">Reserve seu horário de forma rápida. Sem filas, sem espera — você chega, seu carro
+              é atendido na hora certa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="depoimentos">
+    <div style="padding: 0 60px 50px; text-align:center">
+      <div class="section-eyebrow reveal" style="justify-content:center">O que nossos clientes dizem</div>
+      <h2 class="section-title reveal reveal-delay-1">Experiências<br><span class="dim">reais</span></h2>
+    </div>
+
+    <div class="testimonial-track">
+      <!-- set 1 -->
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Levei meu carro achando que estava bom, mas saiu parecendo zero quilômetro. Impressionante
+          o cuidado com cada detalhe.</p>
+        <div class="test-author">
+          <div class="test-avatar">MR</div>
+          <div>
+            <div class="test-name">Marcos R.</div>
+            <div class="test-car">Toyota Corolla 2022</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Polimento incrível! Os riscos superficiais sumiram completamente. A pintura ficou com um
+          brilho que nunca vi antes.</p>
+        <div class="test-author">
+          <div class="test-avatar">AP</div>
+          <div>
+            <div class="test-name">Ana Paula</div>
+            <div class="test-car">Honda HRV 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Higienização completa do interior, até tirou o cheiro de cigarro que estava impregnado.
+          Trabalho de primeira linha!</p>
+        <div class="test-author">
+          <div class="test-avatar">RS</div>
+          <div>
+            <div class="test-name">Roberto S.</div>
+            <div class="test-car">VW Tiguan 2021</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Vitrificação impecável. Já se passou 6 meses e o carro ainda repele água como no primeiro
+          dia. Super recomendo!</p>
+        <div class="test-author">
+          <div class="test-avatar">CF</div>
+          <div>
+            <div class="test-name">Carla F.</div>
+            <div class="test-car">Jeep Compass 2022</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Atendimento pontual, preço justo e resultado que encantou. Meu carro preto voltou com
+          brilho de espelho. Voltarei sempre!</p>
+        <div class="test-author">
+          <div class="test-avatar">LM</div>
+          <div>
+            <div class="test-name">Lucas M.</div>
+            <div class="test-car">BMW 320i 2020</div>
+          </div>
+        </div>
+      </div>
+      <!-- set 2 (duplicated for infinite scroll) -->
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Levei meu carro achando que estava bom, mas saiu parecendo zero quilômetro. Impressionante
+          o cuidado com cada detalhe.</p>
+        <div class="test-author">
+          <div class="test-avatar">MR</div>
+          <div>
+            <div class="test-name">Marcos R.</div>
+            <div class="test-car">Toyota Corolla 2022</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Polimento incrível! Os riscos superficiais sumiram completamente. A pintura ficou com um
+          brilho que nunca vi antes.</p>
+        <div class="test-author">
+          <div class="test-avatar">AP</div>
+          <div>
+            <div class="test-name">Ana Paula</div>
+            <div class="test-car">Honda HRV 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Higienização completa do interior, até tirou o cheiro de cigarro que estava impregnado.
+          Trabalho de primeira linha!</p>
+        <div class="test-author">
+          <div class="test-avatar">RS</div>
+          <div>
+            <div class="test-name">Roberto S.</div>
+            <div class="test-car">VW Tiguan 2021</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Vitrificação impecável. Já se passou 6 meses e o carro ainda repele água como no primeiro
+          dia. Super recomendo!</p>
+        <div class="test-author">
+          <div class="test-avatar">CF</div>
+          <div>
+            <div class="test-name">Carla F.</div>
+            <div class="test-car">Jeep Compass 2022</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Atendimento pontual, preço justo e resultado que encantou. Meu carro preto voltou com
+          brilho de espelho. Voltarei sempre!</p>
+        <div class="test-author">
+          <div class="test-avatar">LM</div>
+          <div>
+            <div class="test-name">Lucas M.</div>
+            <div class="test-car">BMW 320i 2020</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <div class="cta-eyebrow reveal">Pronto para transformar seu veículo?</div>
+      <h2 class="cta-title reveal reveal-delay-1">
+        Agende agora<br>
+        <span class="line2">seu horário</span>
+      </h2>
+      <p class="cta-sub reveal reveal-delay-2">
+        Seu carro merece atenção de quem entende. Escolha o serviço ideal e reserve um horário em minutos pelo nosso
+        Instagram.
+      </p>
+      <div class="cta-buttons reveal reveal-delay-3">
+        <a href="https://agendamento.garagemelshaday.com.br/" target="_blank" class="btn-xl">
+          Reservar horário agora
+        </a>
+        <a href="https://www.instagram.com/garagem_elshaday/" target="_blank" class="btn-insta">
+          @garagem_elshaday
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-brand">Garagem <span>Elshaday</span></div>
+      <div class="footer-tagline">R. Circinus, 76 - Jardim Paraíso, Joinville - SC</div>
+    </div>
+    <div class="footer-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="https://www.instagram.com/garagem_elshaday/" target="_blank">Instagram</a>
+    </div>
+    <div class="footer-copy">Todos os direitos Reservados 2026 © | Desenvolvido por <a
+        href="www.linkedin.com/in/jhonathannhenrique" target="_blank" style="color: #c0192cb3;">Jhonathan Henrique
+        Geronimo</a></div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx - 6 + 'px';
+      cursor.style.top = my - 6 + 'px';
+    });
+
+    function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx - 18 + 'px';
+      ring.style.top = ry - 18 + 'px';
+      requestAnimationFrame(animRing);
+    }
+    animRing();
+
+    document.querySelectorAll('a, button, .service-card, .why-point, .why-image-container').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'scale(2)';
+        ring.style.width = '60px'; ring.style.height = '60px';
+        ring.style.borderColor = 'rgba(192,25,44,0.8)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'scale(1)';
+        ring.style.width = '36px'; ring.style.height = '36px';
+        ring.style.borderColor = 'rgba(192,25,44,0.5)';
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // 3D card mouse parallax
+    const scene = document.querySelector('.scene-3d');
+    const card = document.querySelector('.card-3d');
+    if (scene) {
+      document.addEventListener('mousemove', e => {
+        const rect = scene.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / window.innerWidth;
+        const dy = (e.clientY - cy) / window.innerHeight;
+        card.style.animation = 'none';
+        card.style.transform = `rotateY(${dx * 20}deg) rotateX(${-dy * 12}deg)`;
+      });
+      scene.addEventListener('mouseleave', () => {
+        card.style.animation = 'float3d 6s ease-in-out infinite';
+      });
+    }
+  </script>
+</body>
+
+</html>
